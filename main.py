@@ -23,6 +23,8 @@ def list_tasks(tasks):
     for index, task in enumerate(tasks, start=1):
         status = "[Done]" if task["completed"] else "[Pending]"
         print(f"{index}. {status} {task['title']}")
+    completed_count = sum(1 for task in tasks if task["completed"])
+    print(f"\nSummary: {completed_count}/{len(tasks)} tasks completed.")
 
 
 def mark_complete(tasks):
